@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Penjaga Pancasila: Misi Desa Kalampa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Fredoka untuk tampilan ramah anak SD & kontras tinggi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara interaktif tanpa file eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti untuk perayaan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        merah: {
+                            50: '#FEF2F2',
+                            100: '#FEE2E2',
+                            500: '#EF4444',
+                            600: '#DC2626',
+                            700: '#B91C1C',
+                            800: '#991B1B',
+                        },
+                        emas: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        nusantara: {
+                            50: '#F0FDF4',
+                            100: '#DCFCE7',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065F46',
+                        },
+                        biru: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#FDE68A 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #1E293B;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Efek tombol 3D ceria khas game edukasi */
+        .btn-game {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-game:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-game:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-game:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        /* Animasi masuk halus */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.35s ease-out forwards;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FEF3C7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D97706;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-emas-300 selection:text-slate-900">
+
+    <!-- ==================== HEADER / TOP BAR ==================== -->
+    <header class="bg-gradient-to-r from-merah-700 via-merah-600 to-merah-700 text-white shadow-lg sticky top-0 z-40 border-b-4 border-emas-400">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <!-- Logo & Judul -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="confirmReturnHome()">
+                <div class="w-11 h-11 bg-emas-400 rounded-2xl flex items-center justify-center shadow-md border-2 border-white shrink-0">
+                    <!-- SVG Ikon Perisai Garuda Sederhana -->
+                    <svg class="w-7 h-7 text-merah-800" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L3 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-9-3zm0 15l-3.5 2.1.93-3.98-3.09-2.68 4.07-.35L12 8.3l1.59 3.79 4.07.35-3.09 2.68.93 3.98L12 17z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight tracking-wide text-white drop-shadow">
+                        Petualangan Penjaga Pancasila
+                    </h1>
+                    <p class="text-xs text-emas-100 font-semibold">Misi Desa Kalampa • Kelas VI SD Negeri Kalampa</p>
+                </div>
+            </div>
+
+            <!-- Info Pemain & Tombol Aksi Header -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="header-player-badge" class="hidden bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/30 text-xs sm:text-sm font-bold flex items-center gap-2">
+                    <span>🧑‍🎓 <span id="header-player-name">Siswa</span></span>
+                    <span class="bg-emas-400 text-slate-900 px-2 py-0.5 rounded-lg font-extrabold" id="header-score">0 Poin</span>
+                </div>
+
+                <button id="btn-sound" onclick="toggleSound()" title="Suara Efek" class="p-2.5 bg-white/15 hover:bg-white/25 rounded-xl border border-white/30 transition text-white">
+                    <span id="sound-icon">🔊</span>
+                </button>
+
+                <button onclick="openTeacherModal()" class="bg-emas-400 hover:bg-emas-300 text-slate-900 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-xl shadow border-2 border-white transition flex items-center gap-1.5">
+                    <span>📘</span>
+                    <span class="hidden sm:inline">Mode Guru / Kisi-Kisi</span>
+                    <span class="sm:hidden">Guru</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. LAYAR BERANDA (START SCREEN) -->
+        <section id="screen-start" class="animate-pop">
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-emas-300 overflow-hidden">
+                <!-- Banner Atas -->
+                <div class="bg-gradient-to-br from-merah-600 via-merah-700 to-amber-700 p-6 sm:p-8 text-white relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 bg-emas-400 rounded-3xl flex items-center justify-center shadow-2xl border-4 border-white animate-float shrink-0">
+                            <span class="text-5xl sm:text-6xl">🦅</span>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <span class="inline-block bg-emas-400 text-slate-900 font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-2 shadow">
+                                Persiapan ASAS Ganjil • Pendidikan Pancasila
+                            </span>
+                            <h2 class="text-2xl sm:text-4xl font-bold mb-2 drop-shadow">
+                                Selamat Datang di Misi Desa Kalampa!
+                            </h2>
+                            <p class="text-amber-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+                                Jadilah <strong>Penjaga Pancasila</strong> dari <strong>SD Negeri Kalampa</strong>! Jelajahi 4 pos petualangan seru, pecahkan 25 misi soal interaktif, dan selesaikan 5 tantangan refleksi untuk meraih gelar <em>Duta Pancasila Teladan</em>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Identitas & Peta Pos -->
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Kolom Kiri: Form Siswa -->
+                    <div class="lg:col-span-5 flex flex-col justify-between bg-amber-50/80 p-6 rounded-2xl border-2 border-emas-300">
+                        <div>
+                            <h3 class="text-xl font-bold text-merah-800 mb-1 flex items-center gap-2">
+                                <span>🪪</span> Kartu Identitas Penjaga
+                            </h3>
+                            <p class="text-xs text-slate-600 mb-5">Isi nama dan nomor absenmu sebelum memulai petualangan.</p>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="input-name" class="block text-sm font-extrabold text-slate-700 mb-1">Nama Lengkap Siswa</label>
+                                    <input type="text" id="input-name" placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-merah-600 focus:outline-none font-bold text-slate-800 bg-white text-base">
+                                </div>
+                                <div>
+                                    <label for="input-absen" class="block text-sm font-extrabold text-slate-700 mb-1">Nomor Absen / Kelas</label>
+                                    <input type="text" id="input-absen" placeholder="Contoh: Absen 07 - Kelas VI" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-merah-600 focus:outline-none font-bold text-slate-800 bg-white text-base">
+                                </div>
+                            </div>
+
+                            <div id="start-error-msg" class="hidden mt-3 p-3 bg-red-100 border-l-4 border-red-600 text-red-800 text-xs font-bold rounded-lg">
+                                ⚠️ Silakan isi Nama Lengkap terlebih dahulu ya!
+                            </div>
+                        </div>
+
+                        <div class="mt-6 space-y-3">
+                            <button onclick="startGame()" class="btn-game w-full bg-nusantara-600 hover:bg-nusantara-500 text-white font-display text-lg sm:text-xl font-bold py-4 px-6 rounded-2xl border-2 border-nusantara-800 flex items-center justify-center gap-2">
+                                <span>🚀</span> MULAI PETUALANGAN
+                            </button>
+                            <button onclick="openEssayPracticeDirect()" class="btn-game w-full bg-biru-600 hover:bg-biru-700 text-white font-bold text-sm py-3 px-4 rounded-xl border-2 border-blue-900 flex items-center justify-center gap-2">
+                                <span>✍️</span> Langsung ke Tantangan Refleksi Uraian (5 Soal)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Preview 4 Pos Petualangan -->
+                    <div class="lg:col-span-7">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <span>🗺️</span> Peta 4 Pos Petualangan Desa Kalampa
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Pos 1 -->
+                            <div class="p-4 rounded-2xl bg-red-50 border-2 border-red-200 flex items-start gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-merah-600 text-white flex items-center justify-center text-xl font-bold shrink-0 shadow">🏛️</div>
+                                <div>
+                                    <span class="text-xs font-extrabold text-merah-700 uppercase">Pos 1 • 7 Soal</span>
+                                    <h4 class="font-bold text-slate-900 text-base">Gerbang Dasar Negara</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Nilai & Lambang Pancasila serta sikap adil dalam keseharian.</p>
+                                </div>
+                            </div>
+                            <!-- Pos 2 -->
+                            <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-start gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-emas-500 text-white flex items-center justify-center text-xl font-bold shrink-0 shadow">🤝</div>
+                                <div>
+                                    <span class="text-xs font-extrabold text-amber-700 uppercase">Pos 2 • 4 Soal (HOTS)</span>
+                                    <h4 class="font-bold text-slate-900 text-base">Balai Desa Sukamakmur</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Studi kasus kerja bakti, toleransi, dan penyelesaian konflik warga.</p>
+                                </div>
+                            </div>
+                            <!-- Pos 3 -->
+                            <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-start gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-nusantara-600 text-white flex items-center justify-center text-xl font-bold shrink-0 shadow">⚖️</div>
+                                <div>
+                                    <span class="text-xs font-extrabold text-nusantara-700 uppercase">Pos 3 • 7 Soal</span>
+                                    <h4 class="font-bold text-slate-900 text-base">Taman Norma, Hak & Kewajiban</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Aturan, keseimbangan hak & kewajiban, serta kisah kantin sekolah.</p>
+                                </div>
+                            </div>
+                            <!-- Pos 4 -->
+                            <div class="p-4 rounded-2xl bg-blue-50 border-2 border-blue-200 flex items-start gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-biru-600 text-white flex items-center justify-center text-xl font-bold shrink-0 shadow">🗣️</div>
+                                <div>
+                                    <span class="text-xs font-extrabold text-biru-700 uppercase">Pos 4 • 7 Soal</span>
+                                    <h4 class="font-bold text-slate-900 text-base">Pendopo Musyawarah Mufakat</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Demokrasi Pancasila, mufakat, voting, dan sila ke-5.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info Bobot Skor -->
+                        <div class="mt-4 p-3.5 bg-slate-100 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
+                            <span>🎯 Bobot Skor Asli:</span>
+                            <span class="bg-white px-2.5 py-1 rounded-lg border">PG: 2 Poin</span>
+                            <span class="bg-white px-2.5 py-1 rounded-lg border">Benar/Salah: 2 Poin</span>
+                            <span class="bg-white px-2.5 py-1 rounded-lg border">PG Kompleks: 3 Poin</span>
+                            <span class="bg-white px-2.5 py-1 rounded-lg border">Isian Singkat: 4 Poin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LAYAR PETA POS (ZONE MAP) -->
+        <section id="screen-map" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-emas-300 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-slate-100 pb-5 mb-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-merah-600 bg-merah-50 px-3 py-1 rounded-full">Peta Misi Utama</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Pilih Pos Petualanganmu!</h2>
+                        <p class="text-sm text-slate-600">Selesaikan keempat pos secara berurutan atau pilih pos yang ingin kamu jelajahi.</p>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-emas-300 px-4 py-3 rounded-2xl text-right shrink-0">
+                        <div class="text-xs font-bold text-slate-500">Progres Misi</div>
+                        <div class="text-xl font-extrabold text-merah-700"><span id="map-completed-count">0</span> / 25 Soal</div>
+                        <div class="text-xs font-bold text-nusantara-700">Skor: <span id="map-raw-score">0</span> / 63 Poin</div>
+                    </div>
+                </div>
+
+                <!-- Grid 4 Pos Interaktif -->
+                <div id="zones-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Dirender oleh JavaScript -->
+                </div>
+
+                <!-- Tombol Lanjut ke Rekap / Tantangan Uraian -->
+                <div class="mt-8 pt-6 border-t-2 border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-sm text-slate-600 font-semibold">
+                        💡 <strong>Tips:</strong> Kamu bisa masuk ke setiap pos dan menggunakan tombol <em>Petunjuk (Hint)</em> jika kesulitan.
+                    </div>
+                    <div class="flex flex-wrap gap-3 w-full sm:w-auto justify-end">
+                        <button onclick="openEssayPracticeDirect()" class="btn-game bg-biru-600 hover:bg-biru-700 text-white font-bold px-5 py-3 rounded-xl text-sm flex items-center gap-2">
+                            <span>✍️</span> Tantangan Uraian (5 Soal)
+                        </button>
+                        <button id="btn-finish-all" onclick="showResultScreen()" class="btn-game bg-emas-500 hover:bg-emas-400 text-slate-900 font-extrabold px-6 py-3 rounded-xl text-sm border-2 border-amber-700 flex items-center gap-2">
+                            <span>🏆</span> Lihat Rekap Hasil Belajar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR PERMAINAN / SOAL (QUIZ ARENA) -->
+        <section id="screen-quiz" class="hidden animate-pop">
+            <!-- Navigasi Atas Pos -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <button onclick="returnToMap()" class="bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm px-4 py-2.5 rounded-xl shadow border-2 border-slate-200 flex items-center gap-2 transition">
+                    <span>⬅️</span> Kembali ke Peta Pos
+                </button>
+
+                <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow border-2 border-emas-300">
+                    <span id="quiz-zone-icon" class="text-xl">🏛️</span>
+                    <span id="quiz-zone-title" class="font-bold text-slate-800 text-sm sm:text-base">Pos 1</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar Soal dalam Pos -->
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 mb-5 flex items-center gap-3">
+                <span class="text-xs font-extrabold text-slate-600 whitespace-nowrap">Soal <span id="quiz-progress-text">1 / 7</span></span>
+                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-merah-600 to-emas-500 h-full rounded-full transition-all duration-300" style="width: 14%"></div>
+                </div>
+                <span id="quiz-points-badge" class="text-xs font-extrabold bg-emas-100 text-amber-800 px-2.5 py-1 rounded-lg whitespace-nowrap">+2 Poin</span>
+            </div>
+
+            <!-- Kartu Soal Utama -->
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-slate-200 overflow-hidden">
+                <!-- Header Kartu Soal: Nomor Asli, Tipe Soal, Lencana Kesulitan -->
+                <div class="bg-slate-50 px-5 sm:px-7 py-4 border-b-2 border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="q-number-badge" class="bg-merah-700 text-white font-extrabold text-xs sm:text-sm px-3 py-1 rounded-lg">
+                            Soal No. 1
+                        </span>
+                        <span id="q-type-badge" class="bg-blue-100 text-blue-800 font-extrabold text-xs px-3 py-1 rounded-lg">
+                            Pilihan Ganda
+                        </span>
+                        <span id="q-diff-badge" class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-lg">
+                            Mudah
+                        </span>
+                    </div>
+
+                    <!-- Tombol Hint -->
+                    <button id="btn-hint" onclick="toggleHint()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl border border-amber-300 transition flex items-center gap-1.5">
+                        <span>💡</span> Bantuan Petunjuk (Hint)
+                    </button>
+                </div>
+
+                <!-- Kotak Hint (Tersembunyi Awalnya) -->
+                <div id="hint-box" class="hidden bg-amber-50 border-b-2 border-amber-200 px-5 sm:px-7 py-3.5 text-amber-950 text-sm flex items-start gap-3">
+                    <span class="text-xl">🦉</span>
+                    <div>
+                        <div class="font-extrabold text-xs uppercase tracking-wider text-amber-700">Petunjuk Burung Garuda:</div>
+                        <p id="hint-text" class="font-semibold mt-0.5 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Kotak Stimulus (Jika soal memiliki Stimulus 1 atau Stimulus 2) -->
+                <div id="stimulus-box" class="hidden bg-sky-50/90 border-b-2 border-sky-200 px-5 sm:px-7 py-4">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span id="stimulus-title" class="text-xs font-extrabold uppercase tracking-wider bg-sky-600 text-white px-2.5 py-0.5 rounded-md">
+                            STIMULUS 1 • BACAAN CERMAT
+                        </span>
+                        <span class="text-xs font-bold text-sky-800">📖 Bacalah teks berikut dengan teliti!</span>
+                    </div>
+                    <p id="stimulus-text" class="text-slate-800 text-sm sm:text-base leading-relaxed bg-white p-4 rounded-xl border border-sky-200 shadow-inner font-medium"></p>
+                </div>
+
+                <!-- Isi Pertanyaan & Area Jawaban -->
+                <div class="p-5 sm:p-8">
+                    <h3 id="question-text" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug mb-6">
+                        Pertanyaan akan muncul di sini...
+                    </h3>
+
+                    <!-- Area Opsi Interaktif (Dinamis sesuai tipe soal) -->
+                    <div id="answer-area" class="space-y-3">
+                        <!-- Diisi oleh JS -->
+                    </div>
+
+                    <!-- Tombol Kirim Jawaban -->
+                    <div id="submit-container" class="mt-6 flex items-center justify-between gap-4">
+                        <div id="selection-helper" class="text-xs sm:text-sm font-bold text-slate-500"></div>
+                        <button id="btn-submit-answer" onclick="submitAnswer()" class="btn-game bg-nusantara-600 hover:bg-nusantara-500 text-white font-display text-base sm:text-lg font-bold px-7 py-3.5 rounded-2xl border-2 border-nusantara-800 ml-auto">
+                            ✅ Periksa Jawaban
+                        </button>
+                    </div>
+
+                    <!-- Kartu Umpan Balik & Pembahasan (Muncul setelah menjawab) -->
+                    <div id="feedback-box" class="hidden mt-6 rounded-2xl p-5 border-2 animate-pop">
+                        <div class="flex items-start gap-3.5">
+                            <div id="feedback-icon" class="text-3xl sm:text-4xl shrink-0">🎉</div>
+                            <div class="flex-grow">
+                                <h4 id="feedback-title" class="text-lg sm:text-xl font-extrabold mb-1">Hebat! Jawabanmu Benar!</h4>
+                                <p id="feedback-correct-ans" class="text-sm font-bold mb-2"></p>
+                                <div class="bg-white/80 p-3.5 rounded-xl border border-black/10 text-sm text-slate-800 leading-relaxed">
+                                    <span class="font-extrabold text-slate-900">📚 Pembahasan Konsep: </span>
+                                    <span id="feedback-explanation"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 flex justify-end">
+                            <button id="btn-next-question" onclick="nextQuestion()" class="btn-game bg-merah-600 hover:bg-merah-500 text-white font-display text-base sm:text-lg font-bold px-6 py-3 rounded-xl border-2 border-merah-800 flex items-center gap-2">
+                                <span>Lanjut Soal Berikutnya</span> <span>➡️</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LAYAR TANTANGAN REFLEKSI URAIAN (SOAL 26-30) -->
+        <section id="screen-essay" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-biru-600 overflow-hidden">
+                <div class="bg-gradient-to-r from-biru-700 to-blue-600 p-6 text-white flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="bg-emas-400 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Bagian D • Soal Uraian (No. 26 - 30)</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold mt-1">Tantangan Refleksi Penjaga Pancasila</h2>
+                        <p class="text-blue-100 text-sm mt-1">Tuliskan pendapatmu pada 5 soal uraian berikut, lalu cocokkan dengan Rubrik & Kunci Jawaban!</p>
+                    </div>
+                    <button onclick="returnToMap()" class="bg-white/20 hover:bg-white/30 text-white font-bold px-4 py-2.5 rounded-xl border border-white/40 text-sm transition">
+                        ⬅️ Kembali ke Peta Pos
+                    </button>
+                </div>
+
+                <div id="essay-list" class="p-6 sm:p-8 space-y-6">
+                    <!-- Diisi JS -->
+                </div>
+
+                <div class="bg-slate-50 px-6 py-5 border-t-2 border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div class="text-sm font-bold text-slate-700">
+                        Total Skor Mandiri Uraian: <span id="essay-total-score" class="text-biru-700 text-lg font-extrabold">0</span> / 25 Poin
+                    </div>
+                    <button onclick="showResultScreen()" class="btn-game bg-emas-500 hover:bg-emas-400 text-slate-900 font-extrabold px-6 py-3 rounded-xl border-2 border-amber-700">
+                        🏆 Lihat Rekap Hasil Akhir
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. LAYAR REKAP HASIL BELAJAR (RESULT SCREEN) -->
+        <section id="screen-result" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-emas-400 overflow-hidden">
+                <!-- Header Piala & Predikat -->
+                <div class="bg-gradient-to-br from-merah-700 via-merah-600 to-amber-600 p-6 sm:p-8 text-white text-center relative">
+                    <div class="w-24 h-24 mx-auto bg-emas-400 rounded-full flex items-center justify-center text-5xl shadow-2xl border-4 border-white mb-3 animate-float">
+                        🏆
+                    </div>
+                    <p class="text-emas-200 font-extrabold text-xs sm:text-sm uppercase tracking-widest">Sertifikat Kelulusan Misi Desa Kalampa</p>
+                    <h2 id="res-predicate" class="text-3xl sm:text-4xl font-bold mt-1 drop-shadow">Duta Pancasila Teladan</h2>
+                    <p class="text-white/90 font-bold text-base mt-1">
+                        Diberikan kepada: <span id="res-student-name" class="underline decoration-emas-400 decoration-2">Siswa</span> (<span id="res-student-absen">Kelas VI</span>)
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- Kartu Statistik Skor -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                        <div class="bg-amber-50 border-2 border-emas-300 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-extrabold text-amber-800 uppercase">Nilai Akhir (Skala 100)</div>
+                            <div id="res-final-score" class="text-4xl sm:text-5xl font-display font-bold text-merah-700 mt-1">100</div>
+                            <div class="text-xs font-bold text-slate-600 mt-1">Skor Objektif: <span id="res-raw-score">63</span> / 63 Poin</div>
+                        </div>
+
+                        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-extrabold text-emerald-800 uppercase">Ketepatan Misi</div>
+                            <div id="res-correct-count" class="text-4xl sm:text-5xl font-display font-bold text-nusantara-700 mt-1">25/25</div>
+                            <div class="text-xs font-bold text-slate-600 mt-1">Soal Terjawab Benar</div>
+                        </div>
+
+                        <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-extrabold text-blue-800 uppercase">Refleksi Uraian (No. 26-30)</div>
+                            <div id="res-essay-score" class="text-4xl sm:text-5xl font-display font-bold text-biru-700 mt-1">0/25</div>
+                            <div class="text-xs font-bold text-slate-600 mt-1">Nilai Gabungan Asli: <span id="res-combined-88">0</span>/88</div>
+                        </div>
+                    </div>
+
+                    <!-- Rincian Penguasaan per Materi -->
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <span>📊</span> Rincian Penguasaan Materi Pancasila
+                    </h3>
+                    <div id="res-mastery-bars" class="space-y-3 mb-8 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <!-- Diisi JS -->
+                    </div>
+
+                    <!-- Daftar Soal yang Perlu Dipelajari Ulang -->
+                    <div id="res-review-section" class="mb-8">
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <span>🔍</span> Evaluasi & Soal yang Perlu Dipelajari Ulang
+                        </h3>
+                        <div id="res-review-list" class="space-y-3">
+                            <!-- Diisi JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Akhir -->
+                    <div class="flex flex-wrap items-center justify-center gap-4 pt-4 border-t-2 border-slate-100">
+                        <button onclick="returnToMap()" class="btn-game bg-biru-600 hover:bg-biru-700 text-white font-bold px-6 py-3.5 rounded-2xl">
+                            🗺️ Kembali ke Peta Pos
+                        </button>
+                        <button onclick="openEssayPracticeDirect()" class="btn-game bg-emas-500 hover:bg-emas-400 text-slate-900 font-extrabold px-6 py-3.5 rounded-2xl border-2 border-amber-700">
+                            ✍️ Kerjakan / Cek Tantangan Uraian
+                        </button>
+                        <button onclick="resetFullGame()" class="btn-game bg-merah-600 hover:bg-merah-500 text-white font-bold px-6 py-3.5 rounded-2xl">
+                            🔄 Main Ulang dari Awal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 text-center py-4 px-4 text-xs mt-8 border-t-4 border-merah-700">
+        <p class="font-bold text-white">Game Edukasi Interaktif Pendidikan Pancasila • Kelas VI SD Negeri Kalampa</p>
+        <p class="text-slate-400 mt-0.5">Kabupaten Bima • Berdasarkan Naskah Asesmen Sumatif Akhir Semester (ASAS) Ganjil (30 Butir Soal)</p>
+    </footer>
+
+    <!-- ==================== MODAL MODE GURU / KISI-KISI & KUNCI ==================== -->
+    <div id="modal-teacher" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border-4 border-emas-400 overflow-hidden animate-pop">
+            <!-- Header Modal -->
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-emas-400">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">📘</span>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold">Mode Guru: Kisi-Kisi, Kunci Jawaban & Rubrik</h3>
+                        <p class="text-xs text-emas-300">SD Negeri Kalampa • Pendidikan Pancasila Kelas VI Semester Ganjil</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherModal()" class="bg-white/15 hover:bg-red-600 text-white font-bold w-9 h-9 rounded-xl transition flex items-center justify-center">✕</button>
+            </div>
+
+            <!-- Tab Navigasi Modal Guru -->
+            <div class="bg-slate-100 px-6 py-2.5 border-b border-slate-200 flex flex-wrap gap-2">
+                <button onclick="switchTeacherTab('kisi')" id="tab-btn-kisi" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-merah-600 text-white shadow">
+                    📋 Kisi-Kisi & Kunci (No. 1-25)
+                </button>
+                <button onclick="switchTeacherTab('uraian')" id="tab-btn-uraian" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-slate-700 hover:bg-slate-200">
+                    ✍️ Kunci & Rubrik Uraian (No. 26-30)
+                </button>
+                <button onclick="switchTeacherTab('rubrik')" id="tab-btn-rubrik" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-slate-700 hover:bg-slate-200">
+                    🧮 Pedoman Penskoran
+                </button>
+            </div>
+
+            <!-- Konten Modal Scrollable -->
+            <div class="p-6 overflow-y-auto space-y-4 text-sm">
+                <!-- Tab 1: Kisi-Kisi & Kunci 1-25 -->
+                <div id="teacher-tab-kisi">
+                    <div class="overflow-x-auto rounded-xl border border-slate-300">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="bg-slate-800 text-white">
+                                <tr>
+                                    <th class="p-3 border-b">No</th>
+                                    <th class="p-3 border-b">Materi Pokok & Indikator</th>
+                                    <th class="p-3 border-b">Bentuk & Level</th>
+                                    <th class="p-3 border-b">Kunci Jawaban</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-kisi-tbody" class="divide-y divide-slate-200">
+                                <!-- Diisi JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Kunci & Rubrik Uraian 26-30 -->
+                <div id="teacher-tab-uraian" class="hidden space-y-4">
+                    <div id="teacher-uraian-list" class="space-y-4">
+                        <!-- Diisi JS -->
+                    </div>
+                </div>
+
+                <!-- Tab 3: Pedoman Penskoran -->
+                <div id="teacher-tab-rubrik" class="hidden space-y-4">
+                    <div class="bg-amber-50 border-2 border-emas-300 rounded-2xl p-5">
+                        <h4 class="font-bold text-lg text-slate-900 mb-2">Rumus Penilaian Asli Naskah ASAS</h4>
+                        <ul class="list-disc pl-5 space-y-1.5 text-slate-800 font-medium">
+                            <li><strong>Pilihan Ganda (No. 1–14, 17):</strong> 15 soal × 2 poin = <strong>30 poin</strong></li>
+                            <li><strong>Benar / Salah (No. 15–16):</strong> 2 soal × 2 poin = <strong>4 poin</strong></li>
+                            <li><strong>Pilihan Ganda Kompleks (No. 18–20):</strong> 3 soal × 3 poin = <strong>9 poin</strong></li>
+                            <li><strong>Isian Singkat (No. 21–25):</strong> 5 soal × 4 poin = <strong>20 poin</strong></li>
+                            <li><strong>Total Skor Interaktif (No. 1–25):</strong> <strong>63 poin</strong> (Dikonversi otomatis ke skala 0–100 pada mode permainan mandiri siswa).</li>
+                            <li><strong>Uraian / Essay (No. 26–30):</strong> 5 soal × maks 5 poin = <strong>25 poin</strong></li>
+                            <li><strong>Total Skor Gabungan ASAS:</strong> 63 + 25 = <strong>88 poin</strong> → <code>Nilai Akhir = (Total Skor / 88) × 100</code></li>
+                        </ul>
+                    </div>
+                    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5">
+                        <h4 class="font-bold text-base text-blue-900 mb-1">Proporsi Tingkat Kesulitan Instrumen</h4>
+                        <p class="text-slate-700">50% Mudah (C1–C2), 30% Sedang (C3), dan 20% Sulit / HOTS (C4–C6).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI KUSTOM (PENGGANTI ALERT/CONFIRM) ==================== -->
+    <div id="modal-custom-dialog" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-emas-400 text-center animate-pop">
+            <div class="text-4xl mb-2" id="dialog-icon">🤔</div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2" id="dialog-title">Konfirmasi</h3>
+            <p class="text-sm text-slate-600 mb-6" id="dialog-message">Apakah kamu yakin?</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeCustomDialog()" class="px-5 py-2.5 rounded-xl font-bold bg-slate-200 hover:bg-slate-300 text-slate-800">Batal</button>
+                <button id="dialog-confirm-btn" class="px-5 py-2.5 rounded-xl font-bold bg-merah-600 hover:bg-merah-500 text-white">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIKA GAME & BANK SOAL ==================== -->
+    <script>
+        // =========================================================================
+        // 1. DATABASE STIMULUS & 30 SOAL AKURAT SESUAI DOKUMEN SD NEGERI KALAMPA
+        // =========================================================================
+        const STIMULI = {
+            stimulus1: {
+                title: "STIMULUS 1 • KERJA BAKTI & TOLERANSI WARGA",
+                text: "Hari Minggu ini, warga Desa Sukamakmur mengadakan kerja bakti membersihkan selokan. Semua warga dari berbagai suku dan agama ikut serta. Saat sedang bekerja, terdengar kabar bahwa Pak Edo yang beragama Kristen sedang sakit demam berdarah dan dirawat di puskesmas. Mengetahui hal itu, Pak Budi yang beragama Islam dan Pak Nyoman yang beragama Hindu berinisiatif mengumpulkan dana seikhlasnya dari warga untuk membelikan buah-buahan. Setelah kerja bakti selesai, perwakilan warga menjenguk Pak Edo bersama-sama."
+            },
+            stimulus2: {
+                title: "STIMULUS 2 • PERISTIWA DI KANTIN SEKOLAH",
+                text: "Jam istirahat tiba. Andi berlari ke kantin sekolah. Melihat antrean pembeli yang panjang, Andi langsung menyerobot ke posisi paling depan. Setelah makan, Andi membuang bungkus plastik jajannya di lantai, padahal tempat sampah hanya berjarak satu meter. Budi yang melihat kejadian tersebut segera menegur Andi dengan sopan, \"Andi, tolong plastiknya dibuang ke tempat sampah, dan tadi kamu seharusnya antre.\" Namun, Andi malah marah dan pergi meninggalkannya."
+            }
+        };
+
+        const ZONES = [
+            {
+                id: 1,
+                title: "Pos 1: Gerbang Dasar Negara",
+                subtitle: "Mengenal Nilai & Lambang Pancasila",
+                icon: "🏛️",
+                color: "red",
+                bgClass: "bg-red-50 border-red-300",
+                btnClass: "bg-merah-600 hover:bg-merah-500 border-merah-800",
+                questionIds: [1, 2, 3, 4, 5, 6, 10]
+            },
+            {
+                id: 2,
+                title: "Pos 2: Balai Desa Sukamakmur",
+                subtitle: "Studi Kasus Kerja Bakti, Toleransi & Konflik",
+                icon: "🤝",
+                color: "amber",
+                bgClass: "bg-amber-50 border-amber-300",
+                btnClass: "bg-emas-600 hover:bg-emas-500 border-amber-800",
+                questionIds: [7, 8, 9, 20]
+            },
+            {
+                id: 3,
+                title: "Pos 3: Taman Norma, Hak & Kewajiban",
+                subtitle: "Aturan Sekolah & Kisah Kantin Andi-Budi",
+                icon: "⚖️",
+                color: "emerald",
+                bgClass: "bg-emerald-50 border-emerald-300",
+                btnClass: "bg-nusantara-600 hover:bg-nusantara-500 border-nusantara-800",
+                questionIds: [11, 12, 13, 18, 23, 24, 25]
+            },
+            {
+                id: 4,
+                title: "Pos 4: Pendopo Musyawarah Mufakat",
+                subtitle: "Demokrasi Pancasila, Mufakat & Sila Ke-5",
+                icon: "🗣️",
+                color: "blue",
+                bgClass: "bg-blue-50 border-blue-300",
+                btnClass: "bg-biru-600 hover:bg-biru-700 border-blue-900",
+                questionIds: [14, 15, 16, 17, 19, 21, 22]
+            }
+        ];
+
+        // 25 Soal Interaktif (Nomor 1 - 25)
+        const QUESTIONS = [
+            {
+                id: 1,
+                zone: 1,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Menyebutkan dasar negara Republik Indonesia.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Mudah",
+                levelKognitif: "C1",
+                points: 2,
+                question: "Dasar negara Republik Indonesia yang menjadi pedoman dalam kehidupan sehari-hari adalah...",
+                options: [
+                    { key: "A", text: "UUD 1945" },
+                    { key: "B", text: "Pancasila" },
+                    { key: "C", text: "Bhinneka Tunggal Ika" },
+                    { key: "D", text: "Proklamasi" }
+                ],
+                correct: "B",
+                hint: "Terdiri dari lima sila yang menjadi pandangan hidup bangsa Indonesia.",
+                explanation: "Pancasila adalah dasar negara Republik Indonesia yang menjadi pedoman hidup berbangsa dan bernegara. UUD 1945 adalah konstitusi negara, sedangkan Bhinneka Tunggal Ika adalah semboyan negara."
+            },
+            {
+                id: 2,
+                zone: 1,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Mengidentifikasi lambang sila kedua Pancasila.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Mudah",
+                levelKognitif: "C1",
+                points: 2,
+                question: "Lambang dari sila yang berbunyi \"Kemanusiaan yang adil dan beradab\" adalah...",
+                options: [
+                    { key: "A", text: "Bintang" },
+                    { key: "B", text: "Rantai Emas" },
+                    { key: "C", text: "Pohon Beringin" },
+                    { key: "D", text: "Kepala Banteng" }
+                ],
+                correct: "B",
+                hint: "Sila ke-2 melambangkan hubungan antarmanusia yang saling mengait dan membantu satu sama lain.",
+                explanation: "Sila ke-2 berbunyi 'Kemanusiaan yang adil dan beradab' dilambangkan dengan Rantai Emas (mata rantai persegi dan lingkaran yang saling berkaitan erat)."
+            },
+            {
+                id: 3,
+                zone: 1,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Menentukan perilaku yang bertentangan dengan sila ketiga Pancasila.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Sedang",
+                levelKognitif: "C3",
+                points: 2,
+                question: "Sila ketiga Pancasila mengajarkan kita untuk menjaga persatuan. Contoh perilaku yang bertentangan dengan sila tersebut adalah...",
+                options: [
+                    { key: "A", text: "Mengikuti upacara dengan khidmat" },
+                    { key: "B", text: "Memilih-milih teman berdasarkan suku" },
+                    { key: "C", text: "Mempelajari tarian daerah lain" },
+                    { key: "D", text: "Bangga memakai produk dalam negeri" }
+                ],
+                correct: "B",
+                hint: "Perhatikan kata 'bertentangan'—cari sikap yang memecah belah persatuan!",
+                explanation: "Memilih-milih teman berdasarkan suku merupakan sikap diskriminatif yang memecah belah persatuan, sehingga bertentangan dengan sila ke-3 (Persatuan Indonesia)."
+            },
+            {
+                id: 4,
+                zone: 1,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Menentukan sila Pancasila yang berkaitan dengan kerukunan antarumat beragama.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Sedang",
+                levelKognitif: "C2",
+                points: 2,
+                question: "Menjaga kerukunan antarumat beragama merupakan bentuk pengamalan Pancasila, khususnya sila ke...",
+                options: [
+                    { key: "A", text: "1 dan 2" },
+                    { key: "B", text: "1 dan 3" },
+                    { key: "C", text: "2 dan 4" },
+                    { key: "D", text: "3 dan 5" }
+                ],
+                correct: "B",
+                hint: "Berkaitan dengan nilai Ketuhanan (agama) dan Persatuan bangsa.",
+                explanation: "Kerukunan antarumat beragama mengamalkan sila ke-1 (Ketuhanan Yang Maha Esa) dalam menghormati keyakinan, serta sila ke-3 (Persatuan Indonesia) untuk menjaga keutuhan bangsa."
+            },
+            {
+                id: 5,
+                zone: 1,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Mengidentifikasi contoh kegiatan gotong royong di lingkungan sekolah.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Mudah",
+                levelKognitif: "C2",
+                points: 2,
+                question: "Contoh kegiatan gotong royong di lingkungan sekolah adalah...",
+                options: [
+                    { key: "A", text: "Mengerjakan ulangan bersama-sama" },
+                    { key: "B", text: "Membersihkan kelas sesuai jadwal piket" },
+                    { key: "C", text: "Membeli makanan di kantin sekolah" },
+                    { key: "D", text: "Bermain bola saat jam istirahat" }
+                ],
+                correct: "B",
+                hint: "Gotong royong adalah bekerja sama melakukan kebaikan bersama, bukan mencontek saat ujian!",
+                explanation: "Membersihkan kelas bersama sesuai jadwal piket adalah bentuk nyata gotong royong di sekolah. Mengerjakan ulangan bersama-sama justru perbuatan tidak jujur."
+            },
+            {
+                id: 6,
+                zone: 1,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Menjelaskan sikap yang mendukung tercapainya kebahagiaan bersama di masyarakat.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Mudah",
+                levelKognitif: "C2",
+                points: 2,
+                question: "Kebahagiaan bersama di masyarakat dapat tercapai apabila setiap warganya saling...",
+                options: [
+                    { key: "A", text: "Bersaing menjadi yang terkaya" },
+                    { key: "B", text: "Menghargai dan tolong-menolong" },
+                    { key: "C", text: "Menutup diri dari tetangga" },
+                    { key: "D", text: "Memaksakan kehendak" }
+                ],
+                correct: "B",
+                hint: "Manusia adalah makhluk sosial yang membutuhkan kepedulian satu sama lain.",
+                explanation: "Kebahagiaan dan keharmonisan masyarakat tercipta jika warga saling menghargai perbedaan dan saling tolong-menolong dalam kebaikan."
+            },
+            {
+                id: 7,
+                zone: 2,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Mengidentifikasi lambang sila Pancasila dalam kegiatan kerja bakti (Stimulus 1).",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Mudah",
+                levelKognitif: "C2",
+                points: 2,
+                stimulus: "stimulus1",
+                question: "Kegiatan kerja bakti membersihkan selokan yang dilakukan warga merupakan cerminan sila Pancasila dengan lambang...",
+                options: [
+                    { key: "A", text: "Bintang" },
+                    { key: "B", text: "Pohon Beringin" },
+                    { key: "C", text: "Kepala Banteng" },
+                    { key: "D", text: "Padi dan Kapas" }
+                ],
+                correct: "B",
+                hint: "Kerja bakti mencerminkan semangat persatuan dan kebersamaan (Sila ke-3).",
+                explanation: "Kerja bakti bersama tanpa membedakan suku dan agama mencerminkan sila ke-3 (Persatuan Indonesia) yang berlambang Pohon Beringin."
+            },
+            {
+                id: 8,
+                zone: 2,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Menentukan nilai Pancasila dalam sikap toleransi dan empati (Stimulus 1).",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Sedang",
+                levelKognitif: "C3",
+                points: 2,
+                stimulus: "stimulus1",
+                question: "Sikap toleransi dan empati yang ditunjukkan warga saat menjenguk Pak Edo merupakan pengamalan Pancasila, khususnya nilai...",
+                options: [
+                    { key: "A", text: "Ketuhanan dan Kemanusiaan" },
+                    { key: "B", text: "Keadilan dan Permusyawaratan" },
+                    { key: "C", text: "Kedisiplinan dan Ketegasan" },
+                    { key: "D", text: "Kesejahteraan dan Kebendaan" }
+                ],
+                correct: "A",
+                hint: "Pak Budi (Islam) dan Pak Nyoman (Hindu) membantu Pak Edo (Kristen) dengan penuh kasih sayang.",
+                explanation: "Toleransi lintas agama mencerminkan nilai Ketuhanan (sila ke-1), sedangkan empati membantu sesama yang sakit mencerminkan nilai Kemanusiaan (sila ke-2)."
+            },
+            {
+                id: 9,
+                zone: 2,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Menganalisis dampak sosial jika mengabaikan sesama karena perbedaan keyakinan (Stimulus 1 - HOTS).",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "HOTS",
+                levelKognitif: "C4",
+                points: 2,
+                stimulus: "stimulus1",
+                question: "Jika pada teks di atas warga memilih mengabaikan Pak Edo dengan alasan perbedaan keyakinan, analisis dampak paling fatal yang akan terjadi pada kehidupan sosial Desa Sukamakmur adalah...",
+                options: [
+                    { key: "A", text: "Selokan desa menjadi tidak bersih karena kurang tenaga" },
+                    { key: "B", text: "Timbulnya kesenjangan ekonomi antarwarga yang sakit dan sehat" },
+                    { key: "C", text: "Memudarnya ikatan persatuan dan hilangnya rasa kemanusiaan di desa tersebut" },
+                    { key: "D", text: "Pak Edo harus berpindah tempat tinggal ke desa lain agar cepat sembuh" }
+                ],
+                correct: "C",
+                hint: "Pikirkan dampak jangka panjang terhadap hubungan sosial dan kerukunan antarwarga desa.",
+                explanation: "Mengabaikan tetangga karena beda agama akan merusak rasa persaudaraan, memudarkan ikatan persatuan, dan menghilangkan nilai kemanusiaan di masyarakat."
+            },
+            {
+                id: 10,
+                zone: 1,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Menentukan sila Pancasila yang mengajarkan sikap adil terhadap sesama.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Mudah",
+                levelKognitif: "C1",
+                points: 2,
+                question: "Mengembangkan sikap adil terhadap sesama adalah pengamalan sila ke...",
+                options: [
+                    { key: "A", text: "2" },
+                    { key: "B", text: "3" },
+                    { key: "C", text: "4" },
+                    { key: "D", text: "5" }
+                ],
+                correct: "D",
+                hint: "Sila terakhir Pancasila berbunyi 'Keadilan sosial bagi seluruh rakyat Indonesia'.",
+                explanation: "Mengembangkan sikap adil terhadap sesama dan menjaga keseimbangan hak dan kewajiban merupakan butir pengamalan sila ke-5 Pancasila."
+            },
+            {
+                id: 11,
+                zone: 3,
+                category: "Norma, Hak & Kewajiban",
+                indicator: "Menjelaskan pengertian hak.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Mudah",
+                levelKognitif: "C1",
+                points: 2,
+                question: "Segala sesuatu yang harus didapatkan oleh manusia sejak lahir disebut...",
+                options: [
+                    { key: "A", text: "Hak" },
+                    { key: "B", text: "Kewajiban" },
+                    { key: "C", text: "Norma" },
+                    { key: "D", text: "Hukum" }
+                ],
+                correct: "A",
+                hint: "Sesuatu yang kita terima atau dapatkan setelah/sebelum melaksanakan tanggung jawab.",
+                explanation: "Hak adalah segala sesuatu yang mutlak menjadi milik kita dan harus didapatkan oleh setiap manusia sejak lahir."
+            },
+            {
+                id: 12,
+                zone: 3,
+                category: "Norma, Hak & Kewajiban",
+                indicator: "Mengidentifikasi salah satu kewajiban anak di rumah.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Mudah",
+                levelKognitif: "C2",
+                points: 2,
+                question: "Salah satu kewajiban seorang anak di rumah adalah...",
+                options: [
+                    { key: "A", text: "Mendapatkan uang jajan" },
+                    { key: "B", text: "Mendapatkan kasih sayang" },
+                    { key: "C", text: "Membantu orang tua" },
+                    { key: "D", text: "Memiliki waktu bermain" }
+                ],
+                correct: "C",
+                hint: "Kewajiban adalah hal yang harus kita kerjakan/lakukan dengan penuh tanggung jawab.",
+                explanation: "Membantu orang tua adalah kewajiban anak di rumah. Sedangkan mendapatkan uang jajan, kasih sayang, dan waktu bermain adalah hak anak."
+            },
+            {
+                id: 13,
+                zone: 3,
+                category: "Norma, Hak & Kewajiban",
+                indicator: "Menentukan akibat apabila seseorang menuntut hak tetapi tidak melaksanakan kewajiban.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Sedang",
+                levelKognitif: "C3",
+                points: 2,
+                question: "Jika seseorang menuntut haknya namun tidak mau melaksanakan kewajibannya, maka yang akan terjadi adalah...",
+                options: [
+                    { key: "A", text: "Keadilan sosial akan terwujud" },
+                    { key: "B", text: "Hak orang lain akan terlanggar" },
+                    { key: "C", text: "Kehidupannya menjadi lebih bahagia" },
+                    { key: "D", text: "Mendapatkan pujian dari masyarakat" }
+                ],
+                correct: "B",
+                hint: "Kewajiban kita berkaitan erat dengan hak orang lain di sekitar kita.",
+                explanation: "Pelaksanaan hak dan kewajiban harus seimbang. Jika seseorang mengabaikan kewajibannya dan hanya menuntut hak, maka hak orang lain akan terganggu/terlanggar."
+            },
+            {
+                id: 14,
+                zone: 4,
+                category: "Musyawarah & Demokrasi",
+                indicator: "Mengidentifikasi pengertian kegiatan musyawarah.",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "Mudah",
+                levelKognitif: "C1",
+                points: 2,
+                question: "Kegiatan membicarakan suatu masalah bersama-sama untuk mencapai kesepakatan disebut...",
+                options: [
+                    { key: "A", text: "Gotong royong" },
+                    { key: "B", text: "Musyawarah" },
+                    { key: "C", text: "Voting" },
+                    { key: "D", text: "Debat" }
+                ],
+                correct: "B",
+                hint: "Sesuai dengan pengamalan sila ke-4 Pancasila.",
+                explanation: "Musyawarah adalah pembahasan bersama untuk mencapai keputusan atas penyelesaian masalah bersama (mufakat)."
+            },
+            {
+                id: 15,
+                zone: 4,
+                category: "Musyawarah & Demokrasi",
+                indicator: "Menentukan benar/salah tentang kewajiban melaksanakan keputusan mufakat.",
+                type: "bs",
+                typeLabel: "Benar / Salah",
+                difficulty: "Mudah",
+                levelKognitif: "C2",
+                points: 2,
+                question: "Keputusan musyawarah yang telah disepakati bersama (mufakat) harus dilaksanakan oleh seluruh peserta musyawarah.",
+                correct: "Benar",
+                hint: "Walaupun usulan kita tidak terpilih, keputusan bersama tetap mengikat semua anggota.",
+                explanation: "Pernyataan ini BENAR. Hasil musyawarah mufakat wajib diterima dan dilaksanakan dengan ikhlas serta penuh tanggung jawab oleh seluruh peserta."
+            },
+            {
+                id: 16,
+                zone: 4,
+                category: "Musyawarah & Demokrasi",
+                indicator: "Menentukan benar/salah tentang sikap menghargai pendapat berbeda.",
+                type: "bs",
+                typeLabel: "Benar / Salah",
+                difficulty: "Sedang",
+                levelKognitif: "C3",
+                points: 2,
+                question: "Saat ada teman yang menyampaikan pendapat berbeda dalam musyawarah, kita harus mendengarkan dengan tenang dan menghargai pendapatnya.",
+                correct: "Benar",
+                hint: "Ingat etika berpendapat dalam musyawarah sesuai sila ke-4!",
+                explanation: "Pernyataan ini BENAR. Menghargai pendapat yang berbeda dan tidak memotong pembicaraan adalah kunci musyawarah yang demokratis."
+            },
+            {
+                id: 17,
+                zone: 4,
+                category: "Musyawarah & Demokrasi",
+                indicator: "Membedakan musyawarah mufakat dengan pemungutan suara (voting).",
+                type: "pg",
+                typeLabel: "Pilihan Ganda",
+                difficulty: "HOTS",
+                levelKognitif: "C2",
+                points: 2,
+                question: "Perbedaan mendasar antara musyawarah mufakat dengan pemungutan suara (voting) adalah...",
+                options: [
+                    { key: "A", text: "Voting memakan waktu lebih lama daripada musyawarah" },
+                    { key: "B", text: "Musyawarah mencari kesepakatan bulat, voting mencari suara terbanyak" },
+                    { key: "C", text: "Musyawarah hanya boleh diikuti orang dewasa, voting untuk semua umur" },
+                    { key: "D", text: "Voting sesuai dengan sila ke-4, musyawarah tidak" }
+                ],
+                correct: "B",
+                hint: "Mufakat berarti sepakat bersama-sama, sedangkan voting berarti menghitung jumlah pilihan.",
+                explanation: "Musyawarah mengutamakan kesepakatan bulat (mufakat) dari semua peserta, sedangkan voting mengambil keputusan berdasarkan suara terbanyak jika mufakat sulit dicapai."
+            },
+            {
+                id: 18,
+                zone: 3,
+                category: "Norma, Hak & Kewajiban",
+                indicator: "Memilih dua pernyataan yang menunjukkan hak siswa di sekolah.",
+                type: "pgk",
+                typeLabel: "Pilihan Ganda Kompleks (Pilih 2)",
+                requiredCount: 2,
+                difficulty: "Mudah",
+                levelKognitif: "C2",
+                points: 3,
+                question: "Manakah dari pernyataan di bawah ini yang merupakan Hak seorang siswa di sekolah? (Pilih 2 jawaban yang benar!)",
+                options: [
+                    { key: "A", text: "Mendapatkan pelajaran dari guru" },
+                    { key: "B", text: "Memakai seragam sesuai aturan" },
+                    { key: "C", text: "Menggunakan fasilitas perpustakaan" },
+                    { key: "D", text: "Datang tepat waktu ke sekolah" }
+                ],
+                correct: ["A", "C"],
+                hint: "Bedakan antara hal yang diterima siswa (Hak) dan aturan yang harus ditaati siswa (Kewajiban).",
+                explanation: "Mendapatkan pelajaran dari guru (A) dan menggunakan fasilitas perpustakaan (C) adalah Hak siswa. Memakai seragam dan datang tepat waktu adalah Kewajiban siswa."
+            },
+            {
+                id: 19,
+                zone: 4,
+                category: "Musyawarah & Demokrasi",
+                indicator: "Memilih dua ciri musyawarah yang baik sesuai nilai Pancasila.",
+                type: "pgk",
+                typeLabel: "Pilihan Ganda Kompleks (Pilih 2)",
+                requiredCount: 2,
+                difficulty: "Sedang",
+                levelKognitif: "C3",
+                points: 3,
+                question: "Berikut ini yang merupakan ciri-ciri musyawarah yang baik sesuai nilai Pancasila adalah... (Pilih 2 jawaban yang benar!)",
+                options: [
+                    { key: "A", text: "Didominasi oleh pendapat orang yang lebih tua" },
+                    { key: "B", text: "Mengutamakan kepentingan bersama di atas kepentingan pribadi" },
+                    { key: "C", text: "Keputusan diambil dengan tekanan/paksaan" },
+                    { key: "D", text: "Setiap peserta diberikan kebebasan berpendapat secara sopan" }
+                ],
+                correct: ["B", "D"],
+                hint: "Musyawarah Pancasila bersifat adil, bebas tekanan, dan untuk kebaikan bersama.",
+                explanation: "Musyawarah yang baik selalu mengutamakan kepentingan bersama (B) dan memberi kesempatan setiap peserta berpendapat secara sopan tanpa paksaan (D)."
+            },
+            {
+                id: 20,
+                zone: 2,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Menganalisis tiga tindakan penyelesaian konflik warga sesuai nilai Pancasila (HOTS).",
+                type: "pgk",
+                typeLabel: "Pilihan Ganda Kompleks (Pilih 3)",
+                requiredCount: 3,
+                difficulty: "HOTS",
+                levelKognitif: "C4",
+                points: 3,
+                question: "Di kampungmu terjadi kasus warga yang sering memutar musik terlalu keras di malam hari sehingga mengganggu tetangga. Tindakan solutif yang paling sesuai dengan Pancasila dan penyelesaian konflik adalah... (Pilih 3 jawaban yang benar!)",
+                options: [
+                    { key: "A", text: "Melakukan musyawarah dengan RT setempat" },
+                    { key: "B", text: "Menegur warga tersebut dengan sopan dan kekeluargaan" },
+                    { key: "C", text: "Membalas dengan memutar musik lebih keras" },
+                    { key: "D", text: "Mengingatkan warga tersebut tentang hak tetangga untuk beristirahat" },
+                    { key: "E", text: "Merusak radio milik warga tersebut diam-diam" }
+                ],
+                correct: ["A", "B", "D"],
+                hint: "Pilih 3 cara damai, sopan, dan musyawarah—hindari tindakan main hakim sendiri!",
+                explanation: "Penyelesaian konflik sesuai Pancasila dilakukan melalui musyawarah dengan RT (A), menegur dengan sopan/kekeluargaan (B), serta mengingatkan hak tetangga untuk beristirahat (D)."
+            },
+            {
+                id: 21,
+                zone: 4,
+                category: "Nilai & Lambang Pancasila",
+                indicator: "Menuliskan bunyi sila Pancasila yang dilambangkan dengan padi dan kapas.",
+                type: "isian",
+                typeLabel: "Isian Singkat",
+                difficulty: "Mudah",
+                levelKognitif: "C1",
+                points: 4,
+                question: "Sila dalam Pancasila yang dilambangkan dengan Padi dan Kapas berbunyi ....",
+                placeholder: "Ketik bunyi sila ke-5 di sini...",
+                wordBank: [
+                    "Keadilan sosial bagi seluruh rakyat Indonesia",
+                    "Persatuan Indonesia",
+                    "Kemanusiaan yang adil dan beradab"
+                ],
+                keywords: ["keadilan sosial bagi seluruh rakyat indonesia"],
+                correctDisplay: "Keadilan sosial bagi seluruh rakyat Indonesia",
+                hint: "Padi (pangan) dan Kapas (sandang) adalah lambang sila ke-5 Pancasila.",
+                explanation: "Lambang Padi dan Kapas merupakan simbol sila ke-5 yang berbunyi: 'Keadilan sosial bagi seluruh rakyat Indonesia'."
+            },
+            {
+                id: 22,
+                zone: 4,
+                category: "Musyawarah & Demokrasi",
+                indicator: "Menyebutkan cara penyelesaian apabila mufakat tidak tercapai.",
+                type: "isian",
+                typeLabel: "Isian Singkat",
+                difficulty: "Sedang",
+                levelKognitif: "C2",
+                points: 4,
+                question: "Dalam musyawarah, jika kesepakatan bulat (mufakat) tidak dapat dicapai setelah berdiskusi panjang, maka jalan terakhir yang dapat dilakukan berdasarkan asas demokrasi adalah ....",
+                placeholder: "Ketik jawabanmu (contoh: voting / pemungutan suara)...",
+                wordBank: [
+                    "Pemungutan suara terbanyak / Voting",
+                    "Gotong royong bersama",
+                    "Membubarkan rapat"
+                ],
+                keywords: ["voting", "pemungutan suara", "suara terbanyak"],
+                correctDisplay: "Pemungutan suara terbanyak / Voting",
+                hint: "Istilah dalam bahasa Inggrisnya dimulai dengan huruf V, yaitu menghitung suara terbanyak.",
+                explanation: "Jika musyawarah mufakat belum menghasilkan kata sepakat padahal keputusan harus segera diambil, maka ditempuh pemungutan suara terbanyak (voting)."
+            },
+            {
+                id: 23,
+                zone: 3,
+                category: "Norma, Hak & Kewajiban",
+                indicator: "Mengidentifikasi norma yang dilanggar tindakan membuang sampah sembarangan (Stimulus 2).",
+                type: "isian",
+                typeLabel: "Isian Singkat",
+                difficulty: "Mudah",
+                levelKognitif: "C2",
+                points: 4,
+                stimulus: "stimulus2",
+                question: "Tindakan Andi membuang sampah sembarangan merupakan pelanggaran terhadap norma .... yang berlaku di sekolah.",
+                placeholder: "Ketik nama norma/aturan (contoh: kebersihan / ketertiban)...",
+                wordBank: [
+                    "Ketertiban / Kebersihan / Aturan sekolah",
+                    "Kesopanan berbahasa",
+                    "Keagamaan"
+                ],
+                keywords: ["ketertiban", "kebersihan", "aturan", "tata tertib", "hukum", "kesusilaan"],
+                correctDisplay: "Ketertiban / Kebersihan / Aturan sekolah",
+                hint: "Berkaitan dengan tata tertib menjaga lingkungan sekolah tetap bersih.",
+                explanation: "Membuang sampah sembarangan melanggar norma ketertiban, kebersihan, dan tata tertib/aturan sekolah yang wajib dipatuhi seluruh warga sekolah."
+            },
+            {
+                id: 24,
+                zone: 3,
+                category: "Norma, Hak & Kewajiban",
+                indicator: "Menyebutkan kewajiban sebagai teman yang dilakukan Budi (Stimulus 2).",
+                type: "isian",
+                typeLabel: "Isian Singkat",
+                difficulty: "Sedang",
+                levelKognitif: "C3",
+                points: 4,
+                stimulus: "stimulus2",
+                question: "Berdasarkan teks, Budi telah melaksanakan salah satu kewajibannya sebagai teman yaitu ....",
+                placeholder: "Ketik tindakan baik yang dilakukan Budi...",
+                wordBank: [
+                    "Mengingatkan teman yang berbuat salah / Menegur dengan sopan",
+                    "Memarahi teman di depan umum",
+                    "Membiarkan sampah berserakan"
+                ],
+                keywords: ["mengingatkan", "menegur", "menasihati", "menasehati", "sopan"],
+                correctDisplay: "Mengingatkan teman yang berbuat salah / Menegur dengan sopan",
+                hint: "Lihat apa yang diucapkan Budi kepada Andi ketika melihat kesalahan Andi.",
+                explanation: "Sebagai teman yang baik, Budi melaksanakan kewajibannya untuk mengingatkan/menegur teman yang berbuat salah dengan bahasa yang sopan."
+            },
+            {
+                id: 25,
+                zone: 3,
+                category: "Norma, Hak & Kewajiban",
+                indicator: "Menganalisis alasan tindakan menyerobot antrean melanggar hak siswa lain (Stimulus 2 - HOTS).",
+                type: "isian",
+                typeLabel: "Isian Singkat Analisis (HOTS)",
+                difficulty: "HOTS",
+                levelKognitif: "C4",
+                points: 4,
+                stimulus: "stimulus2",
+                question: "Tuliskan satu analisis logis mengapa tindakan Andi menyerobot antrean merupakan bentuk pelanggaran terhadap hak siswa lain!",
+                placeholder: "Ketik alasan analisismu (atau pilih opsi analisis di bawah)...",
+                wordBank: [
+                    "Karena mengambil waktu dan kesempatan (hak) siswa lain yang sudah tertib menunggu lebih dulu",
+                    "Karena harga jajanan di kantin menjadi lebih mahal",
+                    "Karena kantin sekolah tidak memiliki kursi yang cukup"
+                ],
+                keywords: ["waktu", "kesempatan", "tertib", "antre", "antri", "duluan", "lebih dulu", "menunggu", "giliran"],
+                correctDisplay: "Karena dengan menyerobot, Andi mengambil waktu dan kesempatan (hak) siswa lain yang sudah tertib menunggu lebih dulu.",
+                hint: "Pikirkan: siswa yang datang lebih awal sudah mengantre dengan tertib untuk mendapatkan giliran dilayani.",
+                explanation: "Siswa yang datang lebih awal dan tertib mengantre memiliki hak untuk dilayani lebih dulu. Dengan menyerobot, Andi merampas waktu, giliran, dan kesempatan siswa lain."
+            }
+        ];
+
+        // 5 Soal Uraian / Essay (Nomor 26 - 30)
+        const ESSAY_QUESTIONS = [
+            {
+                id: 26,
+                category: "Nilai & Lambang Pancasila",
+                levelKognitif: "C2 • Mudah",
+                question: "Tuliskan 3 (tiga) contoh pengamalan Pancasila sila ke-1 (Ketuhanan Yang Maha Esa) di lingkungan sekolah!",
+                sampleAnswer: "1. Berdoa bersama sebelum dan sesudah belajar.\n2. Berteman baik dengan semua teman tanpa membeda-bedakan agama.\n3. Mempersilakan dan menghormati teman yang sedang melaksanakan ibadah.",
+                rubric: "Skor 5: Menyebutkan 3 contoh tepat di sekolah. Skor 3-4: Menyebutkan 2 contoh tepat. Skor 1-2: Menyebutkan 1 contoh."
+            },
+            {
+                id: 27,
+                category: "Nilai & Lambang Pancasila",
+                levelKognitif: "C2 • Mudah",
+                question: "Apa yang dimaksud dengan gotong royong? Jelaskan manfaatnya bagi masyarakat!",
+                sampleAnswer: "Gotong royong adalah kegiatan bekerja bersama-sama secara sukarela untuk mencapai tujuan bersama. Manfaatnya: pekerjaan berat menjadi ringan, pekerjaan cepat selesai, dan mempererat tali persaudaraan antarwarga.",
+                rubric: "Skor 5: Pengertian tepat + minimal 2 manfaat jelas. Skor 3: Hanya pengertian atau hanya manfaat. Skor 1-2: Jawaban kurang lengkap."
+            },
+            {
+                id: 28,
+                category: "Norma, Hak & Kewajiban",
+                levelKognitif: "C3 • Sedang",
+                question: "Mengapa norma atau aturan hukum diperlukan dalam kehidupan berbangsa dan bernegara?",
+                sampleAnswer: "Norma atau aturan hukum diperlukan untuk menciptakan ketertiban, keamanan, keadilan, dan kedamaian dalam masyarakat sehingga hak setiap warga negara terlindungi dan tidak saling merugikan.",
+                rubric: "Skor 5: Menjelaskan fungsi ketertiban/keamanan dan perlindungan hak. Skor 3: Menjelaskan secara umum agar hidup teratur."
+            },
+            {
+                id: 29,
+                category: "Norma, Hak & Kewajiban",
+                levelKognitif: "C3 • Sulit",
+                question: "Jelaskan perbedaan antara hak dan kewajiban! Berikan masing-masing 1 contoh hak dan kewajibanmu di lingkungan rumah!",
+                sampleAnswer: "Perbedaan: Hak adalah segala sesuatu yang harus kita dapatkan/terima, sedangkan kewajiban adalah segala sesuatu yang harus kita lakukan/kerjakan dengan tanggung jawab.\n• Contoh Hak di rumah: Mendapatkan kasih sayang dan makanan bergizi.\n• Contoh Kewajiban di rumah: Membantu orang tua membersihkan rumah dan belajar dengan rajin.",
+                rubric: "Skor 5: Perbedaan tepat + 1 contoh hak di rumah + 1 contoh kewajiban di rumah. Skor 3: Hanya perbedaan atau contohnya saja."
+            },
+            {
+                id: 30,
+                category: "Musyawarah & Demokrasi",
+                levelKognitif: "C4 • HOTS",
+                question: "Di kelas 6, sedang diadakan pemilihan ketua kelas. Tersisa dua kandidat kuat yakni Rio dan Kevin. Namun, perdebatan antar pendukung mulai memanas dan berujung pada saling ejek. Waktu istirahat juga hampir habis. Sebagai guru (atau penengah), analisislah langkah paling bijaksana yang harus diambil untuk menyelesaikan masalah ini dengan berpedoman pada nilai sila ke-4 Pancasila!",
+                sampleAnswer: "1. Menenangkan suasana kelas terlebih dahulu dan menghentikan aksi saling ejek.\n2. Mengingatkan siswa bahwa tujuan pemilihan ketua kelas adalah kebaikan bersama (mementingkan kepentingan bersama).\n3. Karena waktu terbatas dan mufakat belum tercapai, melaksanakan pemungutan suara terbanyak (voting) secara jujur dan rahasia.\n4. Mengajak seluruh siswa menerima dan menghormati siapa pun yang terpilih sebagai ketua kelas.",
+                rubric: "Skor 5: Memuat langkah menenangkan suasana, solusi voting karena waktu/mufakat buntu, dan sikap menghormati hasil keputusan."
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE APLIKASI & AUDIO ENGINE (TONE.JS)
+        // =========================================================================
+        let gameState = {
+            playerName: "",
+            playerAbsen: "",
+            soundEnabled: true,
+            currentZoneId: null,
+            currentZoneQuestionIndex: 0,
+            userAnswers: {}, // { [qId]: { answer, isCorrect, earnedPoints } }
+            essayInputs: {}, // { [qId]: { text, selfScore, revealed } }
+            tempSelection: null
+        };
+
+        // Efek suara sintetis ringan dengan Tone.js
+        function playSound(type) {
+            if (!gameState.soundEnabled) return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const synth = new Tone.Synth().toDestination();
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n");
+                } else if (type === 'correct') {
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.2);
+                } else if (type === 'wrong') {
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("E4", "16n", now);
+                    synth.triggerAttackRelease("C4", "8n", now + 0.12);
+                } else if (type === 'win') {
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                    synth.triggerAttackRelease("C6", "4n", now + 0.3);
+                }
+            } catch (e) {
+                // Abaikan jika audio diblokir browser
+            }
+        }
+
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            document.getElementById('sound-icon').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+        }
+
+        // =========================================================================
+        // 3. NAVIGASI LAYAR & START GAME
+        // =========================================================================
+        function showScreen(screenId) {
+            ['screen-start', 'screen-map', 'screen-quiz', 'screen-essay', 'screen-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startGame() {
+            const nameInput = document.getElementById('input-name').value.trim();
+            const absenInput = document.getElementById('input-absen').value.trim();
+            const errBox = document.getElementById('start-error-msg');
+
+            if (!nameInput) {
+                errBox.classList.remove('hidden');
+                document.getElementById('input-name').focus();
+                playSound('wrong');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            gameState.playerName = nameInput;
+            gameState.playerAbsen = absenInput || "Kelas VI SD Negeri Kalampa";
+
+            // Update Header Badge
+            document.getElementById('header-player-badge').classList.remove('hidden');
+            document.getElementById('header-player-name').textContent = gameState.playerName;
+            updateHeaderScore();
+
+            playSound('win');
+            renderMapScreen();
+            showScreen('screen-map');
+        }
+
+        function openEssayPracticeDirect() {
+            if (!gameState.playerName) {
+                const nameInput = document.getElementById('input-name').value.trim();
+                const absenInput = document.getElementById('input-absen').value.trim();
+                gameState.playerName = nameInput || "Siswa Kelas VI";
+                gameState.playerAbsen = absenInput || "SD Negeri Kalampa";
+                document.getElementById('header-player-badge').classList.remove('hidden');
+                document.getElementById('header-player-name').textContent = gameState.playerName;
+            }
+            playSound('click');
+            renderEssayScreen();
+            showScreen('screen-essay');
+        }
+
+        function updateHeaderScore() {
+            const rawScore = Object.values(gameState.userAnswers).reduce((sum, item) => sum + item.earnedPoints, 0);
+            document.getElementById('header-score').textContent = `${rawScore} Poin`;
+        }
+
+        function confirmReturnHome() {
+            if (document.getElementById('screen-start').classList.contains('hidden')) {
+                openCustomDialog(
+                    "🏠",
+                    "Kembali ke Halaman Awal?",
+                    "Progres jawabanmu saat ini tetap tersimpan selama halaman tidak dimuat ulang.",
+                    () => {
+                        closeCustomDialog();
+                        showScreen('screen-start');
+                    }
+                );
+            }
+        }
+
+        function returnToMap() {
+            playSound('click');
+            renderMapScreen();
+            showScreen('screen-map');
+        }
+
+        // =========================================================================
+        // 4. RENDER PETA 4 POS PETUALANGAN
+        // =========================================================================
+        function renderMapScreen() {
+            const grid = document.getElementById('zones-grid');
+            grid.innerHTML = '';
+
+            const answeredCount = Object.keys(gameState.userAnswers).length;
+            const rawScore = Object.values(gameState.userAnswers).reduce((sum, item) => sum + item.earnedPoints, 0);
+
+            document.getElementById('map-completed-count').textContent = answeredCount;
+            document.getElementById('map-raw-score').textContent = rawScore;
+
+            ZONES.forEach(zone => {
+                const totalQ = zone.questionIds.length;
+                const answeredInZone = zone.questionIds.filter(id => gameState.userAnswers[id]).length;
+                const correctInZone = zone.questionIds.filter(id => gameState.userAnswers[id]?.isCorrect).length;
+                const isDone = answeredInZone === totalQ;
+
+                const card = document.createElement('div');
+                card.className = `rounded-3xl p-5 sm:p-6 border-3 border-2 ${zone.bgClass} shadow-md flex flex-col justify-between transition hover:shadow-lg`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 rounded-2xl bg-white shadow border-2 border-slate-200 flex items-center justify-center text-3xl shrink-0">
+                                    ${zone.icon}
+                                </div>
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-900">${zone.title}</h3>
+                                    <p class="text-xs sm:text-sm font-semibold text-slate-600">${zone.subtitle}</p>
+                                </div>
+                            </div>
+                            ${isDone
+                                ? `<span class="bg-nusantara-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shrink-0">✅ Selesai</span>`
+                                : `<span class="bg-white text-slate-700 border border-slate-300 text-xs font-extrabold px-3 py-1 rounded-full shrink-0">${answeredInZone}/${totalQ} Soal</span>`
+                            }
+                        </div>
+
+                        <!-- Progress Bar Pos -->
+                        <div class="w-full bg-white/80 h-2.5 rounded-full overflow-hidden border border-slate-200 mb-3">
+                            <div class="bg-nusantara-600 h-full transition-all duration-300" style="width: ${(answeredInZone / totalQ) * 100}%"></div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-4">
+                            <span>Nomor Soal: ${zone.questionIds.join(', ')}</span>
+                            <span>Benar: ${correctInZone} / ${totalQ}</span>
+                        </div>
+                    </div>
+
+                    <button onclick="enterZone(${zone.id})" class="btn-game w-full ${zone.btnClass} text-white font-display font-bold py-3 px-5 rounded-2xl border-2 text-base flex items-center justify-center gap-2">
+                        <span>${isDone ? '🔍 Tinjau Ulang Pos Ini' : (answeredInZone > 0 ? '▶️ Lanjutkan Misi Pos' : '🚀 Masuk ke Pos')}</span>
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // =========================================================================
+        // 5. LOGIKA SOAL INTERAKTIF DALAM POS
+        // =========================================================================
+        function enterZone(zoneId) {
+            playSound('click');
+            gameState.currentZoneId = zoneId;
+            const zone = ZONES.find(z => z.id === zoneId);
+
+            // Cari soal pertama yang belum dijawab di pos ini, atau mulai dari 0 jika sudah semua
+            const firstUnansweredIdx = zone.questionIds.findIndex(qId => !gameState.userAnswers[qId]);
+            gameState.currentZoneQuestionIndex = firstUnansweredIdx !== -1 ? firstUnansweredIdx : 0;
+
+            renderQuestion();
+            showScreen('screen-quiz');
+        }
+
+        function renderQuestion() {
+            const zone = ZONES.find(z => z.id === gameState.currentZoneId);
+            const qId = zone.questionIds[gameState.currentZoneQuestionIndex];
+            const q = QUESTIONS.find(item => item.id === qId);
+            const existingAns = gameState.userAnswers[qId];
+
+            // Header Pos & Progress
+            document.getElementById('quiz-zone-icon').textContent = zone.icon;
+            document.getElementById('quiz-zone-title').textContent = zone.title;
+            document.getElementById('quiz-progress-text').textContent = `${gameState.currentZoneQuestionIndex + 1} / ${zone.questionIds.length}`;
+            const pct = ((gameState.currentZoneQuestionIndex + 1) / zone.questionIds.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+            document.getElementById('quiz-points-badge').textContent = `+${q.points} Poin`;
+
+            // Lencana Soal
+            document.getElementById('q-number-badge').textContent = `Soal No. ${q.id}`;
+            document.getElementById('q-type-badge').textContent = q.typeLabel;
+
+            const diffBadge = document.getElementById('q-diff-badge');
+            diffBadge.textContent = `${q.difficulty} (${q.levelKognitif})`;
+            if (q.difficulty === 'Mudah') {
+                diffBadge.className = "bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-lg";
+            } else if (q.difficulty === 'Sedang') {
+                diffBadge.className = "bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-lg";
+            } else {
+                diffBadge.className = "bg-purple-100 text-purple-800 font-extrabold text-xs px-3 py-1 rounded-lg border border-purple-300";
+            }
+
+            // Reset Hint
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('hint-text').textContent = q.hint;
+
+            // Stimulus
+            const stimBox = document.getElementById('stimulus-box');
+            if (q.stimulus && STIMULI[q.stimulus]) {
+                stimBox.classList.remove('hidden');
+                document.getElementById('stimulus-title').textContent = STIMULI[q.stimulus].title;
+                document.getElementById('stimulus-text').textContent = STIMULI[q.stimulus].text;
+            } else {
+                stimBox.classList.add('hidden');
+            }
+
+            // Pertanyaan
+            document.getElementById('question-text').textContent = q.question;
+
+            // Render Area Jawaban sesuai Tipe Soal
+            const answerArea = document.getElementById('answer-area');
+            answerArea.innerHTML = '';
+            gameState.tempSelection = existingAns ? existingAns.answer : (q.type === 'pgk' ? [] : null);
+
+            const submitContainer = document.getElementById('submit-container');
+            const submitBtn = document.getElementById('btn-submit-answer');
+            const helperText = document.getElementById('selection-helper');
+
+            if (q.type === 'pg') {
+                helperText.textContent = "Pilih 1 jawaban yang paling tepat.";
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = !!existingAns;
+                    btn.onclick = () => selectPG(opt.key);
+
+                    let styleClass = "bg-white hover:bg-amber-50 border-slate-300 text-slate-800";
+                    if (existingAns) {
+                        if (opt.key === q.correct) {
+                            styleClass = "bg-emerald-100 border-emerald-600 text-emerald-950 font-extrabold";
+                        } else if (opt.key === existingAns.answer && !existingAns.isCorrect) {
+                            styleClass = "bg-red-100 border-red-500 text-red-900";
+                        } else {
+                            styleClass = "bg-slate-50 border-slate-200 text-slate-400";
+                        }
+                    }
+
+                    btn.id = `opt-pg-${opt.key}`;
+                    btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 font-bold text-sm sm:text-base ${styleClass}`;
+                    btn.innerHTML = `
+                        <span class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center font-extrabold text-slate-800 shrink-0">${opt.key}</span>
+                        <span>${opt.text}</span>
+                    `;
+                    answerArea.appendChild(btn);
+                });
+            } else if (q.type === 'bs') {
+                helperText.textContent = "Tentukan apakah pernyataan di atas Benar atau Salah.";
+                const bsGrid = document.createElement('div');
+                bsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4";
+
+                ['Benar', 'Salah'].forEach(val => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = !!existingAns;
+                    btn.onclick = () => selectBS(val);
+                    btn.id = `opt-bs-${val}`;
+
+                    let styleClass = "bg-white hover:bg-amber-50 border-slate-300 text-slate-800";
+                    if (existingAns) {
+                        if (val === q.correct) {
+                            styleClass = "bg-emerald-100 border-emerald-600 text-emerald-950 font-extrabold";
+                        } else if (val === existingAns.answer && !existingAns.isCorrect) {
+                            styleClass = "bg-red-100 border-red-500 text-red-900";
+                        } else {
+                            styleClass = "bg-slate-50 border-slate-200 text-slate-400";
+                        }
+                    }
+
+                    btn.className = `p-5 rounded-2xl border-2 transition flex items-center justify-center gap-3 font-display text-xl font-bold ${styleClass}`;
+                    btn.innerHTML = `<span>${val === 'Benar' ? '⭕' : '❌'}</span> <span>${val}</span>`;
+                    bsGrid.appendChild(btn);
+                });
+                answerArea.appendChild(bsGrid);
+            } else if (q.type === 'pgk') {
+                helperText.textContent = `Centang tepat ${q.requiredCount} jawaban yang benar (Terpilih: ${gameState.tempSelection.length}/${q.requiredCount}).`;
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = !!existingAns;
+                    btn.onclick = () => togglePGK(opt.key, q.requiredCount);
+                    btn.id = `opt-pgk-${opt.key}`;
+
+                    const isSelected = existingAns && existingAns.answer.includes(opt.key);
+                    const isTrueAns = q.correct.includes(opt.key);
+
+                    let styleClass = "bg-white hover:bg-amber-50 border-slate-300 text-slate-800";
+                    let checkIcon = "⬜";
+
+                    if (existingAns) {
+                        if (isTrueAns) {
+                            styleClass = "bg-emerald-100 border-emerald-600 text-emerald-950 font-extrabold";
+                            checkIcon = "✅";
+                        } else if (isSelected && !isTrueAns) {
+                            styleClass = "bg-red-100 border-red-500 text-red-900";
+                            checkIcon = "❌";
+                        } else {
+                            styleClass = "bg-slate-50 border-slate-200 text-slate-400";
+                        }
+                    }
+
+                    btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 font-bold text-sm sm:text-base ${styleClass}`;
+                    btn.innerHTML = `
+                        <span class="text-xl shrink-0" id="chk-pgk-${opt.key}">${checkIcon}</span>
+                        <span>${opt.text}</span>
+                    `;
+                    answerArea.appendChild(btn);
+                });
+            } else if (q.type === 'isian') {
+                helperText.textContent = "Ketik jawabanmu pada kotak atau klik salah satu kartu bantu di bawahnya.";
+
+                const inputWrapper = document.createElement('div');
+                inputWrapper.className = "space-y-4";
+
+                const inputEl = document.createElement('input');
+                inputEl.type = 'text';
+                inputEl.id = 'isian-input-field';
+                inputEl.disabled = !!existingAns;
+                inputEl.placeholder = q.placeholder;
+                inputEl.value = existingAns ? existingAns.answer : '';
+                inputEl.oninput = (e) => {
+                    gameState.tempSelection = e.target.value;
+                    updateSubmitButtonState();
+                };
+                inputEl.className = "w-full px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-merah-600 focus:outline-none font-bold text-slate-900 text-base bg-white";
+                inputWrapper.appendChild(inputEl);
+
+                // Bank Kata / Pilihan Terstruktur agar siswa SD tidak terhambat salah ketik
+                if (q.wordBank && !existingAns) {
+                    const bankLabel = document.createElement('div');
+                    bankLabel.className = "text-xs font-extrabold text-slate-500 uppercase tracking-wider";
+                    bankLabel.textContent = "💡 Kartu Bantu Jawaban (Klik untuk mengisi otomatis):";
+                    inputWrapper.appendChild(bankLabel);
+
+                    const bankGrid = document.createElement('div');
+                    bankGrid.className = "flex flex-wrap gap-2";
+                    // Acak urutan bank kata agar tetap menantang
+                    const shuffledBank = [...q.wordBank].sort(() => Math.random() - 0.5);
+                    shuffledBank.forEach(phrase => {
+                        const chip = document.createElement('button');
+                        chip.type = 'button';
+                        chip.className = "text-left text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-200 text-amber-950 border border-amber-300 px-3.5 py-2 rounded-xl transition";
+                        chip.textContent = phrase;
+                        chip.onclick = () => {
+                            playSound('click');
+                            inputEl.value = phrase;
+                            gameState.tempSelection = phrase;
+                            updateSubmitButtonState();
+                        };
+                        bankGrid.appendChild(chip);
+                    });
+                    inputWrapper.appendChild(bankGrid);
+                }
+
+                answerArea.appendChild(inputWrapper);
+            }
+
+            // Atur tampilan tombol submit & feedback box
+            const feedbackBox = document.getElementById('feedback-box');
+            if (existingAns) {
+                submitContainer.classList.add('hidden');
+                showFeedbackCard(q, existingAns.isCorrect, existingAns.answer);
+            } else {
+                submitContainer.classList.remove('hidden');
+                feedbackBox.classList.add('hidden');
+                updateSubmitButtonState();
+            }
+        }
+
+        function toggleHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.toggle('hidden');
+        }
+
+        function selectPG(key) {
+            playSound('click');
+            gameState.tempSelection = key;
+            ['A', 'B', 'C', 'D'].forEach(k => {
+                const el = document.getElementById(`opt-pg-${k}`);
+                if (!el) return;
+                if (k === key) {
+                    el.className = "w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 font-extrabold text-sm sm:text-base bg-amber-100 border-emas-500 text-slate-900 shadow-sm";
+                } else {
+                    el.className = "w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 font-bold text-sm sm:text-base bg-white hover:bg-amber-50 border-slate-300 text-slate-800";
+                }
+            });
+            updateSubmitButtonState();
+        }
+
+        function selectBS(val) {
+            playSound('click');
+            gameState.tempSelection = val;
+            ['Benar', 'Salah'].forEach(v => {
+                const el = document.getElementById(`opt-bs-${v}`);
+                if (!el) return;
+                if (v === val) {
+                    el.className = "p-5 rounded-2xl border-2 transition flex items-center justify-center gap-3 font-display text-xl font-bold bg-amber-100 border-emas-500 text-slate-900 shadow-sm";
+                } else {
+                    el.className = "p-5 rounded-2xl border-2 transition flex items-center justify-center gap-3 font-display text-xl font-bold bg-white hover:bg-amber-50 border-slate-300 text-slate-800";
+                }
+            });
+            updateSubmitButtonState();
+        }
+
+        function togglePGK(key, requiredCount) {
+            playSound('click');
+            if (!Array.isArray(gameState.tempSelection)) gameState.tempSelection = [];
+
+            const idx = gameState.tempSelection.indexOf(key);
+            if (idx > -1) {
+                gameState.tempSelection.splice(idx, 1);
+            } else {
+                if (gameState.tempSelection.length >= requiredCount) {
+                    // Hapus pilihan paling awal jika sudah mencapai batas
+                    gameState.tempSelection.shift();
+                }
+                gameState.tempSelection.push(key);
+            }
+
+            const zone = ZONES.find(z => z.id === gameState.currentZoneId);
+            const qId = zone.questionIds[gameState.currentZoneQuestionIndex];
+            const q = QUESTIONS.find(item => item.id === qId);
+
+            q.options.forEach(opt => {
+                const el = document.getElementById(`opt-pgk-${opt.key}`);
+                const chk = document.getElementById(`chk-pgk-${opt.key}`);
+                const selected = gameState.tempSelection.includes(opt.key);
+                if (selected) {
+                    el.className = "w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 font-extrabold text-sm sm:text-base bg-amber-100 border-emas-500 text-slate-900 shadow-sm";
+                    chk.textContent = "☑️";
+                } else {
+                    el.className = "w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 font-bold text-sm sm:text-base bg-white hover:bg-amber-50 border-slate-300 text-slate-800";
+                    chk.textContent = "⬜";
+                }
+            });
+
+            document.getElementById('selection-helper').textContent = `Centang tepat ${requiredCount} jawaban yang benar (Terpilih: ${gameState.tempSelection.length}/${requiredCount}).`;
+            updateSubmitButtonState();
+        }
+
+        function updateSubmitButtonState() {
+            const zone = ZONES.find(z => z.id === gameState.currentZoneId);
+            const qId = zone.questionIds[gameState.currentZoneQuestionIndex];
+            const q = QUESTIONS.find(item => item.id === qId);
+            const btn = document.getElementById('btn-submit-answer');
+
+            let valid = false;
+            if (q.type === 'pg' || q.type === 'bs') {
+                valid = !!gameState.tempSelection;
+            } else if (q.type === 'pgk') {
+                valid = Array.isArray(gameState.tempSelection) && gameState.tempSelection.length === q.requiredCount;
+            } else if (q.type === 'isian') {
+                valid = typeof gameState.tempSelection === 'string' && gameState.tempSelection.trim().length > 1;
+            }
+
+            btn.disabled = !valid;
+        }
+
+        function submitAnswer() {
+            const zone = ZONES.find(z => z.id === gameState.currentZoneId);
+            const qId = zone.questionIds[gameState.currentZoneQuestionIndex];
+            const q = QUESTIONS.find(item => item.id === qId);
+
+            let isCorrect = false;
+            let userAns = gameState.tempSelection;
+
+            if (q.type === 'pg' || q.type === 'bs') {
+                isCorrect = userAns === q.correct;
+            } else if (q.type === 'pgk') {
+                const sortedUser = [...userAns].sort().join(',');
+                const sortedCorrect = [...q.correct].sort().join(',');
+                isCorrect = sortedUser === sortedCorrect;
+            } else if (q.type === 'isian') {
+                const normalized = userAns.toLowerCase().trim();
+                // Cek pencocokan kata kunci cerdas
+                isCorrect = q.keywords.some(kw => normalized.includes(kw.toLowerCase()));
+            }
+
+            const earnedPoints = isCorrect ? q.points : 0;
+            gameState.userAnswers[qId] = {
+                answer: userAns,
+                isCorrect: isCorrect,
+                earnedPoints: earnedPoints
+            };
+
+            updateHeaderScore();
+
+            if (isCorrect) {
+                playSound('correct');
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+                }
+            } else {
+                playSound('wrong');
+            }
+
+            // Re-render soal untuk mengunci pilihan & menampilkan feedback
+            renderQuestion();
+        }
+
+        function showFeedbackCard(q, isCorrect, userAns) {
+            const box = document.getElementById('feedback-box');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const correctAnsEl = document.getElementById('feedback-correct-ans');
+            const expEl = document.getElementById('feedback-explanation');
+            const nextBtn = document.getElementById('btn-next-question');
+
+            box.classList.remove('hidden');
+
+            if (isCorrect) {
+                box.className = "mt-6 rounded-2xl p-5 border-2 bg-emerald-50 border-emerald-400 text-emerald-950 animate-pop";
+                icon.textContent = "🎉";
+                title.textContent = `Luar Biasa! Jawabanmu Benar (+${q.points} Poin)`;
+            } else {
+                box.className = "mt-6 rounded-2xl p-5 border-2 bg-orange-50 border-orange-400 text-orange-950 animate-pop";
+                icon.textContent = "💡";
+                title.textContent = "Hampir Tepat! Yuk Pelajari Konsepnya";
+            }
+
+            // Tampilkan Kunci Jawaban Jelas
+            if (q.type === 'pg') {
+                const correctObj = q.options.find(o => o.key === q.correct);
+                correctAnsEl.textContent = `Kunci Jawaban: ${q.correct}. ${correctObj.text}`;
+            } else if (q.type === 'bs') {
+                correctAnsEl.textContent = `Kunci Jawaban: ${q.correct}`;
+            } else if (q.type === 'pgk') {
+                const correctTexts = q.correct.map(k => q.options.find(o => o.key === k).text).join(' • ');
+                correctAnsEl.textContent = `Kunci Jawaban Benar: ${correctTexts}`;
+            } else if (q.type === 'isian') {
+                correctAnsEl.textContent = `Kunci Jawaban: ${q.correctDisplay}`;
+            }
+
+            expEl.textContent = q.explanation;
+
+            // Ubah teks tombol lanjut jika ini soal terakhir di pos
+            const zone = ZONES.find(z => z.id === gameState.currentZoneId);
+            if (gameState.currentZoneQuestionIndex >= zone.questionIds.length - 1) {
+                nextBtn.innerHTML = `<span>Selesai Pos Ini & Kembali ke Peta</span> <span>🗺️</span>`;
+            } else {
+                nextBtn.innerHTML = `<span>Lanjut Soal Berikutnya</span> <span>➡️</span>`;
+            }
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            const zone = ZONES.find(z => z.id === gameState.currentZoneId);
+            if (gameState.currentZoneQuestionIndex < zone.questionIds.length - 1) {
+                gameState.currentZoneQuestionIndex++;
+                renderQuestion();
+            } else {
+                returnToMap();
+            }
+        }
+
+        // =========================================================================
+        // 6. LAYAR TANTANGAN REFLEKSI URAIAN (NO. 26 - 30)
+        // =========================================================================
+        function renderEssayScreen() {
+            const container = document.getElementById('essay-list');
+            container.innerHTML = '';
+
+            ESSAY_QUESTIONS.forEach(eq => {
+                const saved = gameState.essayInputs[eq.id] || { text: '', selfScore: 0, revealed: false };
+
+                const card = document.createElement('div');
+                card.className = "p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/70 space-y-3";
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="bg-biru-700 text-white text-xs font-extrabold px-3 py-1 rounded-lg">Uraian No. ${eq.id}</span>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-extrabold px-3 py-1 rounded-lg">${eq.category} • ${eq.levelKognitif}</span>
+                    </div>
+                    <p class="font-extrabold text-slate-900 text-base leading-snug">${eq.question}</p>
+                    <textarea id="essay-text-${eq.id}" rows="3" placeholder="Tuliskan jawaban uraianmu dengan jelas di sini..." oninput="saveEssayText(${eq.id}, this.value)" class="w-full p-3.5 rounded-xl border-2 border-slate-300 focus:border-biru-600 focus:outline-none text-sm font-medium bg-white">${saved.text}</textarea>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="toggleEssayRubric(${eq.id})" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs px-4 py-2 rounded-xl border border-amber-300 transition">
+                            ${saved.revealed ? '🙈 Sembunyikan Kunci & Rubrik' : '👁️ Lihat Alternatif Kunci & Rubrik Penilaian'}
+                        </button>
+                    </div>
+
+                    <div id="essay-rubric-${eq.id}" class="${saved.revealed ? '' : 'hidden'} mt-3 p-4 rounded-xl bg-white border-2 border-blue-200 space-y-3 animate-pop">
+                        <div>
+                            <div class="text-xs font-extrabold text-biru-700 uppercase">Alternatif Jawaban Tepat:</div>
+                            <p class="text-sm text-slate-800 whitespace-pre-line font-semibold mt-1">${eq.sampleAnswer}</p>
+                        </div>
+                        <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border">
+                            <strong>Pedoman Skor:</strong> ${eq.rubric}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <span class="text-xs font-extrabold text-slate-700">Beri Nilai Mandiri / Guru:</span>
+                            ${[0, 1, 2, 3, 4, 5].map(sc => `
+                                <button onclick="setEssayScore(${eq.id}, ${sc})" class="w-8 h-8 rounded-lg font-extrabold text-xs border ${saved.selfScore === sc ? 'bg-biru-600 text-white border-biru-800' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                                    ${sc}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateEssayTotalDisplay();
+        }
+
+        function saveEssayText(id, val) {
+            if (!gameState.essayInputs[id]) gameState.essayInputs[id] = { text: '', selfScore: 0, revealed: false };
+            gameState.essayInputs[id].text = val;
+        }
+
+        function toggleEssayRubric(id) {
+            playSound('click');
+            if (!gameState.essayInputs[id]) gameState.essayInputs[id] = { text: '', selfScore: 0, revealed: false };
+            gameState.essayInputs[id].revealed = !gameState.essayInputs[id].revealed;
+            renderEssayScreen();
+        }
+
+        function setEssayScore(id, score) {
+            playSound('click');
+            if (!gameState.essayInputs[id]) gameState.essayInputs[id] = { text: '', selfScore: 0, revealed: true };
+            gameState.essayInputs[id].selfScore = score;
+            renderEssayScreen();
+        }
+
+        function updateEssayTotalDisplay() {
+            const total = Object.values(gameState.essayInputs).reduce((s, item) => s + (item.selfScore || 0), 0);
+            document.getElementById('essay-total-score').textContent = total;
+        }
+
+        // =========================================================================
+        // 7. LAYAR REKAP HASIL BELAJAR (RESULT SCREEN)
+        // =========================================================================
+        function showResultScreen() {
+            playSound('win');
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+            }
+
+            const rawScore = Object.values(gameState.userAnswers).reduce((sum, item) => sum + item.earnedPoints, 0);
+            const finalScore100 = Math.round((rawScore / 63) * 100);
+            const correctCount = Object.values(gameState.userAnswers).filter(item => item.isCorrect).length;
+            const essayScore = Object.values(gameState.essayInputs).reduce((s, item) => s + (item.selfScore || 0), 0);
+            const combined88 = rawScore + essayScore;
+
+            // Predikat
+            let predicate = "Tunas Pancasila";
+            if (finalScore100 >= 90) predicate = "Duta Pancasila Teladan 🌟";
+            else if (finalScore100 >= 75) predicate = "Penjaga Persatuan 🛡️";
+            else if (finalScore100 >= 60) predicate = "Pejuang Garuda 🦅";
+
+            document.getElementById('res-predicate').textContent = predicate;
+            document.getElementById('res-student-name').textContent = gameState.playerName || "Siswa Kelas VI";
+            document.getElementById('res-student-absen').textContent = gameState.playerAbsen || "SD Negeri Kalampa";
+            document.getElementById('res-final-score').textContent = finalScore100;
+            document.getElementById('res-raw-score').textContent = rawScore;
+            document.getElementById('res-correct-count').textContent = `${correctCount}/25`;
+            document.getElementById('res-essay-score').textContent = `${essayScore}/25`;
+            document.getElementById('res-combined-88').textContent = combined88;
+
+            // Rincian Penguasaan per Materi
+            const categories = ["Nilai & Lambang Pancasila", "Norma, Hak & Kewajiban", "Musyawarah & Demokrasi"];
+            const barsContainer = document.getElementById('res-mastery-bars');
+            barsContainer.innerHTML = '';
+
+            categories.forEach(cat => {
+                const catQuestions = QUESTIONS.filter(q => q.category === cat);
+                const maxPts = catQuestions.reduce((s, q) => s + q.points, 0);
+                const earnedPts = catQuestions.reduce((s, q) => s + (gameState.userAnswers[q.id]?.earnedPoints || 0), 0);
+                const pct = Math.round((earnedPts / maxPts) * 100);
+
+                const row = document.createElement('div');
+                row.innerHTML = `
+                    <div class="flex justify-between text-xs sm:text-sm font-extrabold text-slate-800 mb-1">
+                        <span>${cat}</span>
+                        <span>${earnedPts} / ${maxPts} Poin (${pct}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full ${pct >= 75 ? 'bg-nusantara-600' : (pct >= 50 ? 'bg-emas-500' : 'bg-merah-600')}" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                barsContainer.appendChild(row);
+            });
+
+            // Daftar Soal yang Salah / Belum Dijawab untuk Dipelajari Ulang
+            const reviewList = document.getElementById('res-review-list');
+            reviewList.innerHTML = '';
+
+            const toReview = QUESTIONS.filter(q => !gameState.userAnswers[q.id] || !gameState.userAnswers[q.id].isCorrect);
+            if (toReview.length === 0) {
+                reviewList.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 font-bold text-sm">
+                        🎉 Sempurna! Seluruh 25 soal interaktif telah kamu jawab dengan benar!
+                    </div>
+                `;
+            } else {
+                toReview.forEach(q => {
+                    const statusText = !gameState.userAnswers[q.id] ? "Belum Dijawab" : "Perlu Diperbaiki";
+                    let ansText = "";
+                    if (q.type === 'pg') ansText = `${q.correct}. ${q.options.find(o => o.key === q.correct).text}`;
+                    else if (q.type === 'bs') ansText = q.correct;
+                    else if (q.type === 'pgk') ansText = q.correct.map(k => q.options.find(o => o.key === k).text).join(', ');
+                    else ansText = q.correctDisplay;
+
+                    const item = document.createElement('div');
+                    item.className = "p-4 rounded-2xl bg-orange-50 border border-orange-300 text-sm";
+                    item.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="font-extrabold text-merah-800">Soal No. ${q.id} (${q.category})</span>
+                            <span class="text-xs font-extrabold bg-orange-200 text-orange-900 px-2.5 py-0.5 rounded-full">${statusText}</span>
+                        </div>
+                        <p class="font-bold text-slate-800 mb-1">${q.question}</p>
+                        <p class="text-xs font-extrabold text-emerald-800">✅ Kunci: ${ansText}</p>
+                        <p class="text-xs text-slate-600 mt-1">${q.explanation}</p>
+                    `;
+                    reviewList.appendChild(item);
+                });
+            }
+
+            showScreen('screen-result');
+        }
+
+        function resetFullGame() {
+            openCustomDialog(
+                "🔄",
+                "Mulai Ulang dari Awal?",
+                "Semua skor dan riwayat jawaban akan direset menjadi nol untuk memulai permainan baru.",
+                () => {
+                    closeCustomDialog();
+                    gameState.userAnswers = {};
+                    gameState.essayInputs = {};
+                    gameState.tempSelection = null;
+                    updateHeaderScore();
+                    renderMapScreen();
+                    showScreen('screen-map');
+                }
+            );
+        }
+
+        // =========================================================================
+        // 8. MODAL MODE GURU & DIALOG KUSTOM
+        // =========================================================================
+        function openTeacherModal() {
+            playSound('click');
+            populateTeacherModal();
+            document.getElementById('modal-teacher').classList.remove('hidden');
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('modal-teacher').classList.add('hidden');
+        }
+
+        function switchTeacherTab(tab) {
+            ['kisi', 'uraian', 'rubrik'].forEach(t => {
+                document.getElementById(`teacher-tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.className = "px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-slate-700 hover:bg-slate-200";
+            });
+            document.getElementById(`teacher-tab-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tab}`).className = "px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-merah-600 text-white shadow";
+        }
+
+        function populateTeacherModal() {
+            const tbody = document.getElementById('teacher-kisi-tbody');
+            tbody.innerHTML = '';
+            QUESTIONS.forEach(q => {
+                let keyText = '';
+                if (q.type === 'pg') keyText = `${q.correct} (${q.options.find(o => o.key === q.correct).text})`;
+                else if (q.type === 'bs') keyText = q.correct;
+                else if (q.type === 'pgk') keyText = q.correct.map(k => `${k}. ${q.options.find(o => o.key === k).text}`).join('; ');
+                else keyText = q.correctDisplay;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="p-3 font-extrabold text-slate-900">${q.id}</td>
+                    <td class="p-3">
+                        <div class="font-bold text-merah-700 text-xs">${q.category}</div>
+                        <div class="text-slate-700">${q.indicator}</div>
+                    </td>
+                    <td class="p-3">
+                        <div class="font-bold">${q.typeLabel}</div>
+                        <div class="text-xs text-slate-500">${q.levelKognitif} • ${q.difficulty} (${q.points} Poin)</div>
+                    </td>
+                    <td class="p-3 font-bold text-emerald-800">${keyText}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const uList = document.getElementById('teacher-uraian-list');
+            uList.innerHTML = '';
+            ESSAY_QUESTIONS.forEach(eq => {
+                const div = document.createElement('div');
+                div.className = "p-4 rounded-2xl border border-slate-300 bg-slate-50";
+                div.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-extrabold text-biru-700">Soal Uraian No. ${eq.id} (${eq.levelKognitif})</span>
+                        <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">Maks 5 Poin</span>
+                    </div>
+                    <p class="font-bold text-slate-900 mb-2">${eq.question}</p>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 text-slate-800 whitespace-pre-line mb-2">
+                        <strong>Alternatif Kunci:</strong>\n${eq.sampleAnswer}
+                    </div>
+                    <div class="text-xs font-semibold text-slate-600"><strong>Rubrik:</strong> ${eq.rubric}</div>
+                `;
+                uList.appendChild(div);
+            });
+        }
+
+        function openCustomDialog(icon, title, message, onConfirm) {
+            document.getElementById('dialog-icon').textContent = icon;
+            document.getElementById('dialog-title').textContent = title;
+            document.getElementById('dialog-message').textContent = message;
+            const btn = document.getElementById('dialog-confirm-btn');
+            btn.onclick = onConfirm;
+            document.getElementById('modal-custom-dialog').classList.remove('hidden');
+        }
+
+        function closeCustomDialog() {
+            document.getElementById('modal-custom-dialog').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
